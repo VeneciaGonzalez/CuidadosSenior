@@ -1,0 +1,20 @@
+
+
+:root{
+    --color-principal:#2c7da0;
+    --color-secundario:#61a5c2;
+    --color-claro:#f8f9fa;
+    --color-oscuro:#1b263b;
+}
+
+body{
+    background-color: var(--color-claro);
+}
+
+.card{
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform: translateY(-5px);
+}
