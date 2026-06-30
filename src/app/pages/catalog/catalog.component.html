@@ -1,0 +1,83 @@
+<main class="container py-5 flex-grow-1">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+            <div class="card shadow">
+                <div class="card-body p-4">
+                    <h1 class="h3 text-center mb-4 fw-bold">Agendar Servicio de Cuidado</h1>
+                    
+                    <form [formGroup]="formReserva" (ngSubmit)="onSubmit()" novalidate>
+                        
+                        <h5 class="text-primary mb-3 border-bottom pb-2">1. Selección del Servicio</h5>
+                        <div class="mb-3">
+                            <label for="servicio" class="form-label">Tipo de atención</label>
+                            <select class="form-select" id="servicio" formControlName="servicio"
+                                    [ngClass]="{'is-invalid': esInvalido('servicio'), 'is-valid': esValido('servicio')}">
+                                <option value="" selected disabled>Selecciona una opción...</option>
+                                <option value="domiciliaria">Atención Domiciliaria (Visitas al hogar)</option>
+                                <option value="medicamentos">Control de Medicamentos</option>
+                                <option value="acompanamiento">Acompañamiento Integral</option>
+                            </select>
+                            <div class="invalid-feedback">Debe seleccionar un servicio.</div>
+                        </div>
+
+                        <h5 class="text-primary mb-3 border-bottom pb-2 mt-4">2. Fecha y Horario</h5>
+                        <div class="row">
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="fechaReserva" class="form-label">Fecha requerida</label>
+                                <input type="date" class="form-control" id="fechaReserva" formControlName="fechaReserva"
+                                       [ngClass]="{'is-invalid': esInvalido('fechaReserva'), 'is-valid': esValido('fechaReserva')}">
+                                <div class="invalid-feedback">La fecha requerida es obligatoria.</div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="bloqueHorario" class="form-label">Bloque horario</label>
+                                <select class="form-select" id="bloqueHorario" formControlName="bloqueHorario"
+                                        [ngClass]="{'is-invalid': esInvalido('bloqueHorario'), 'is-valid': esValido('bloqueHorario')}">
+                                    <option value="" selected disabled>Selecciona un bloque...</option>
+                                    <option value="manana">Mañana (08:00 - 13:00)</option>
+                                    <option value="tarde">Tarde (13:00 - 18:00)</option>
+                                    <option value="noche">Noche (18:00 - 22:00)</option>
+                                </select>
+                                <div class="invalid-feedback">Debe seleccionar un bloque horario.</div>
+                            </div>
+                        </div>
+
+                        <h5 class="text-primary mb-3 border-bottom pb-2 mt-4">3. Detalles del Adulto Mayor</h5>
+                        <div class="mb-3">
+                            <label for="nombrePaciente" class="form-label">Nombre completo del residente/paciente</label>
+                            <input type="text" class="form-control" id="nombrePaciente" formControlName="nombrePaciente" placeholder="Ej: María Mieres"
+                                   [ngClass]="{'is-invalid': esInvalido('nombrePaciente'), 'is-valid': esValido('nombrePaciente')}">
+                            <div class="invalid-feedback" *ngIf="formReserva.get('nombrePaciente')?.hasError('required')">
+                                El nombre del paciente es obligatorio.
+                            </div>
+                            <div class="invalid-feedback" *ngIf="formReserva.get('nombrePaciente')?.hasError('pattern')">
+                                El nombre solo debe contener letras.
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="direccion" class="form-label">Dirección de la visita</label>
+                            <input type="text" class="form-control" id="direccion" formControlName="direccion" placeholder="Ej: Av. Providencia 1234, Santiago"
+                                   [ngClass]="{'is-invalid': esInvalido('direccion'), 'is-valid': esValido('direccion')}">
+                            <div class="invalid-feedback">La dirección de visita es obligatoria.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="observaciones" class="form-label">Observaciones o requerimientos especiales (Opcional)</label>
+                            <textarea class="form-control" id="observaciones" formControlName="observaciones" rows="3" placeholder="Indica alergias, indicaciones especiales..."></textarea>
+                        </div>
+
+                        <div class="row g-2 mt-4">
+                            <div class="col-6">
+                                <a routerLink="/" class="btn btn-secondary w-100">Cancelar</a>
+                            </div>
+                            <div class="col-6">
+                                <button type="submit" class="btn btn-primary w-100">Confirmar Reserva</button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

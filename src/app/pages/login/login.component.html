@@ -1,0 +1,76 @@
+<div class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" routerLink="/">CuidadosSenior</a>
+        </div>
+    </nav>
+
+    <main class="container py-5 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+                <div class="card shadow">
+                    <div class="card-body p-4">
+                        <h1 class="h3 text-center mb-4 fw-bold">Iniciar Sesión</h1>
+
+                        <form [formGroup]="formLogin" (ngSubmit)="onLogin()" novalidate>
+                            <div class="mb-3">
+                                <label for="correo" class="form-label">Correo electrónico</label>
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    id="correo"
+                                    formControlName="correo"
+                                    placeholder="Ej: nombre@correo.cl"
+                                    [ngClass]="{
+                                        'is-invalid': esInvalido('correo'),
+                                        'is-valid': esValido('correo')
+                                    }">
+                                <div class="invalid-feedback"
+                                    *ngIf="formLogin.get('correo')?.hasError('required')">
+                                    El correo es obligatorio.
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="formLogin.get('correo')?.hasError('email')">
+                                    Formato de correo inválido.
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="password" class="form-label">Contraseña</label>
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    id="password"
+                                    formControlName="password"
+                                    placeholder="Ingresa tu contraseña"
+                                    [ngClass]="{
+                                        'is-invalid': esInvalido('password'),
+                                        'is-valid': esValido('password')
+                                    }">
+                                <div class="invalid-feedback"
+                                    *ngIf="formLogin.get('password')?.hasError('required')">
+                                    La contraseña es obligatoria.
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 mb-3">
+                                Iniciar Sesión
+                            </button>
+                        </form>
+
+                        <hr>
+                        <p class="text-center mb-0 small">
+                            ¿No tienes cuenta? <a routerLink="/register">Regístrate aquí</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3 mt-auto">
+        <div class="container">
+            <p class="mb-0">© 2026 CuidadosSenior</p>
+        </div>
+    </footer>
+</div>

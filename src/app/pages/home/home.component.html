@@ -1,0 +1,80 @@
+<div class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" routerLink="/">
+                CuidadosSenior
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-label="Abrir menú de navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" routerLink="/">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" routerLink="/login">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" routerLink="/register">Registro</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" routerLink="/recover">Recuperar</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5 flex-grow-1">
+
+        <section class="text-center py-4">
+            <h1 class="display-4 fw-bold">Cuidamos a quienes más amas</h1>
+            <p class="lead">Reserva cuidados y atenciones para adultos mayores de manera rápida y segura.</p>
+            <a routerLink="/login" class="btn btn-primary btn-lg mt-2">Reservar Atención</a>
+        </section>
+
+        <section class="my-5">
+            <div class="row g-4">
+                <div class="col-12 col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Atención Domiciliaria</h5>
+                            <p class="card-text text-muted">Visitas al hogar para el cuidado de adultos mayores.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Control de Medicamentos</h5>
+                            <p class="card-text text-muted">Seguimiento y control de tratamientos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">Acompañamiento</h5>
+                            <p class="card-text text-muted">Apoyo y compañía para adultos mayores.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-dark text-white text-center py-3 mt-auto">
+        <div class="container">
+            <p class="mb-0">© 2026 CuidadosSenior</p>
+        </div>
+    </footer>
+
+</div>

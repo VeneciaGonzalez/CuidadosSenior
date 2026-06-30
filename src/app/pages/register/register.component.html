@@ -1,0 +1,233 @@
+<div class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand fw-bold" routerLink="/">CuidadosSenior</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+            aria-label="Abrir menú de navegación">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/login">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" routerLink="/register">Registro</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/recover">Recuperar</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-5 flex-grow-1">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+            <div class="card shadow">
+                <div class="card-body p-4">
+                    <h1 class="h3 text-center mb-4 fw-bold">Registrarse en CuidadosSenior</h1>
+
+                    <form
+                        [formGroup]="formRegistro"
+                        (ngSubmit)="onRegister()"
+                        novalidate>
+
+                        <h5 class="text-primary mb-3 border-bottom pb-2">Datos Personales</h5>
+
+                        <div class="row">
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="nombre" class="form-label">Nombre completo</label>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="nombre"
+                                    formControlName="nombre"
+                                    placeholder="Ej: Juan Perez"
+                                    [ngClass]="{'is-invalid': esInvalido('nombre'), 'is-valid': esValido('nombre')}">
+
+                                <div class="invalid-feedback"
+                                    *ngIf="formRegistro.get('nombre')?.hasError('required')">
+                                    El nombre es obligatorio.
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="formRegistro.get('nombre')?.hasError('nombreInvalido')">
+                                    Solo se permiten letras.
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="correo" class="form-label">Correo electrónico</label>
+                                <input
+                                    type="email"
+                                    class="form-control"
+                                    id="correo"
+                                    formControlName="correo"
+                                    placeholder="Ej: juan@correo.cl"
+                                    [ngClass]="{'is-invalid': esInvalido('correo'), 'is-valid': esValido('correo')}">
+
+                                <div class="invalid-feedback"
+                                    *ngIf="formRegistro.get('correo')?.hasError('required')">
+                                    El correo es obligatorio.
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="formRegistro.get('correo')?.hasError('correoInvalido')">
+                                    Correo inválido.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="telefono" class="form-label">Teléfono</label>
+                                <input
+                                    type="tel"
+                                    class="form-control"
+                                    id="telefono"
+                                    formControlName="telefono"
+                                    placeholder="Ej: 912345678"
+                                    [ngClass]="{'is-invalid': esInvalido('telefono'), 'is-valid': esValido('telefono')}">
+
+                                <div class="invalid-feedback"
+                                    *ngIf="formRegistro.get('telefono')?.hasError('required')">
+                                    El teléfono es obligatorio.
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="formRegistro.get('telefono')?.hasError('telefonoInvalido')">
+                                    Teléfono inválido.
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="fechaNacimiento" class="form-label">Fecha de nacimiento</label>
+                                <input
+                                    type="date"
+                                    class="form-control"
+                                    id="fechaNacimiento"
+                                    formControlName="fechaNacimiento"
+                                    [ngClass]="{'is-invalid': esInvalido('fechaNacimiento'), 'is-valid': esValido('fechaNacimiento')}">
+
+                                <div class="invalid-feedback"
+                                    *ngIf="formRegistro.get('fechaNacimiento')?.hasError('required')">
+                                    La fecha de nacimiento es obligatoria.
+                                </div>
+                                <div class="invalid-feedback"
+                                    *ngIf="formRegistro.get('fechaNacimiento')?.hasError('menorEdad')">
+                                    Debes ser mayor de 13 años.
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5 class="text-primary mb-3 border-bottom pb-2">Datos de la Cuenta</h5>
+
+                        <div class="row">
+                            <div class="mb-3">
+                                <label for="usuario" class="form-label">Nombre de usuario</label>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    id="usuario"
+                                    formControlName="usuario"
+                                    placeholder="Ej: juan.perez"
+                                    [ngClass]="{'is-invalid': esInvalido('usuario'), 'is-valid': esValido('usuario')}">
+
+                                <div class="invalid-feedback"
+                                    *ngIf="formRegistro.get('usuario')?.hasError('required')">
+                                    El nombre de usuario es obligatorio.
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Contraseña</label>
+
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    id="password"
+                                    formControlName="password"
+                                    placeholder="Crea una contraseña segura"
+                                    [ngClass]="{
+                                        'is-invalid': esInvalido('password'),
+                                        'is-valid': esValido('password')
+                                    }">
+
+                                <div class="invalid-feedback"
+                                    *ngIf="formRegistro.get('password')?.hasError('required')">
+                                    La contraseña es obligatoria.
+                                </div>
+
+                                <div class="invalid-feedback"
+                                    *ngIf="formRegistro.get('password')?.hasError('passwordDebil')">
+                                    La contraseña no cumple los requisitos.
+                                </div>
+                            </div>
+
+
+                            <div class="mb-3">
+                                <label for="confirmarPassword" class="form-label">Confirmar contraseña</label>
+                                <input
+                                    type="password"
+                                    class="form-control"
+                                    id="confirmarPassword"
+                                    formControlName="confirmarPassword"
+                                    placeholder="Repite tu contraseña"
+                                    [ngClass]="{'is-invalid': esInvalido('confirmarPassword') || (formRegistro.hasError('noCoincide') && formRegistro.get('confirmarPassword')?.touched), 'is-valid': esValido('confirmarPassword') && !formRegistro.hasError('noCoincide')}">
+
+                                <div class="invalid-feedback"
+                                    *ngIf="formRegistro.get('confirmarPassword')?.hasError('required')">
+                                    Debes confirmar la contraseña.
+                                </div>
+                                <div class="invalid-feedback d-block"
+                                    *ngIf="formRegistro.hasError('noCoincide') && formRegistro.get('confirmarPassword')?.touched">
+                                    Las contraseñas no coinciden.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-light border small mb-4">
+                            <strong>La contraseña debe contener:</strong>
+                            <ul class="mb-0">
+                                <li>Entre 8 y 16 caracteres.</li>
+                                <li>Al menos una mayúscula y una minúscula.</li>
+                                <li>Al menos un número.</li>
+                                <li>Al menos un carácter especial (Ej: ! &#64; # $ % & *).</li>
+                                <li>Debes ser mayor de 13 años.</li>
+                            </ul>
+                        </div>
+
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <button type="reset" class="btn btn-secondary w-100">Limpiar</button>
+                            </div>
+                            <div class="col-6">
+                                <button type="submit" class="btn btn-success w-100">Registrarme</button>
+                            </div>
+                        </div>
+
+                    </form>
+
+                    <hr>
+
+                    <p class="text-center mb-0">
+                        ¿Ya tienes cuenta?
+                        <a routerLink="/login">Inicia sesión</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-dark text-white text-center py-3 mt-auto">
+    <div class="container">
+        <p class="mb-0">© 2026 CuidadosSenior</p>
+    </div>
+</footer>
+
+</div>
