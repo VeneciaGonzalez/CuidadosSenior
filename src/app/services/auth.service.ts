@@ -2,6 +2,11 @@ import { Injectable } from '@angular/core';
 import { DataService } from './data.service';
 import { ValidacionService } from './validacion.service';
 
+/**
+ * Servicio de autenticación de la aplicación.
+ * Gestiona login, registro y cierre de sesión, delegando
+ * la persistencia a DataService.
+ */
 @Injectable({
   providedIn: 'root'
 })
@@ -13,8 +18,11 @@ export class AuthService {
   ) { }
 
   /**
-   * Paso 2: Iniciar Sesión
-   * Busca al usuario en la base de datos local y, si coincide, guarda la sesión.
+   * Intenta iniciar sesión validando correo y contraseña contra
+   * la base de usuarios local. Si es exitoso, guarda la sesión.
+   * @param correo Correo ingresado por el usuario.
+   * @param password Contraseña ingresada por el usuario.
+   * @returns Objeto `{ ok, usuario }` si el login es correcto, o `{ ok: false, mensaje }` si falla.
    */
   login(correo: string, password: string): any {
     const usuarios = this.dataService.obtenerUsuarios();
@@ -32,7 +40,6 @@ export class AuthService {
       };
     }
 
-    // Guarda la sesión en el sessionStorage a través del DataService
     this.dataService.guardarSesion(usuario);
 
     return {
@@ -42,13 +49,14 @@ export class AuthService {
   }
 
   /**
-   * Paso 3: Registrar un nuevo usuario
-   * Verifica duplicados de correo y nombre de usuario antes de guardarlo.
+   * Registra un nuevo usuario, validando que el correo y el nombre
+   * de usuario no existan previamente.
+   * @param usuario Datos del nuevo usuario a registrar.
+   * @returns Objeto `{ ok: true }` si se registró correctamente, o `{ ok: false, mensaje }` si hay un duplicado.
    */
   registrar(usuario: any): any {
     const usuarios = this.dataService.obtenerUsuarios();
 
-    // 1. Verificar si el correo ya está registrado
     const correoExiste = usuarios.some(
       u => u.correo.trim().toLowerCase() === usuario.correo.trim().toLowerCase()
     );
@@ -60,7 +68,6 @@ export class AuthService {
       };
     }
 
-    // 2. Verificar si el nombre de usuario ya existe (ignorando mayúsculas/minúsculas)
     const usuarioExiste = usuarios.some(
       u => u.usuario.trim().toLowerCase() === usuario.usuario.trim().toLowerCase()
     );
@@ -72,7 +79,6 @@ export class AuthService {
       };
     }
 
-    // 3. Si pasa las validaciones, se agrega y se guarda
     usuarios.push(usuario);
     this.dataService.guardarUsuarios(usuarios);
 
@@ -81,9 +87,7 @@ export class AuthService {
     };
   }
 
-  /**
-   * Método complementario para cerrar sesión de manera segura
-   */
+  /** Cierra la sesión activa delegando en DataService. */
   logout(): void {
     this.dataService.cerrarSesion();
   }

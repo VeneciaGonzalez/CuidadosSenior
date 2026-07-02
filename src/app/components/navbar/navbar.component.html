@@ -1,0 +1,50 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        
+        <a class="navbar-brand fw-bold d-flex align-items-center" routerLink="/">
+        <img src="assets/images/logo-oficialpage.jpg"
+            alt="Logo Cuidados Senior"
+            width="40"
+            height="40"
+            class="d-inline-block align-top me-2">
+            <span>CuidadosSenior</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+            aria-label="Abrir menú de navegación">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a>
+                </li>
+
+                <li class="nav-item" *ngIf="!sesion">
+                    <a class="nav-link" routerLink="/login" routerLinkActive="active">Login</a>
+                </li>
+                <li class="nav-item" *ngIf="!sesion">
+                    <a class="nav-link" routerLink="/register" routerLinkActive="active">Registro</a>
+                </li>
+
+                <li class="nav-item" *ngIf="esPaciente">
+                    <a class="nav-link" routerLink="/orders" routerLinkActive="active">Mis Reservas</a>
+                </li>
+                <li class="nav-item" *ngIf="esPaciente">
+                    <a class="nav-link" routerLink="/profile" routerLinkActive="active">Mi Perfil</a>
+                </li>
+
+                <li class="nav-item" *ngIf="esAdmin">
+                    <a class="nav-link" routerLink="/admin" routerLinkActive="active">Administración</a>
+                </li>
+
+                <li class="nav-item" *ngIf="sesion">
+                    <button class="btn nav-link text-start" (click)="onLogout()">Cerrar Sesión</button>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>

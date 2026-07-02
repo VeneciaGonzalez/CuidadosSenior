@@ -1,1 +1,96 @@
-<p>profile works!</p>
+<div class="d-flex flex-column min-vh-100">
+
+    <!-- <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" routerLink="/">CuidadosSenior</a>
+        </div>
+    </nav> -->
+
+    <main class="container py-5 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-6">
+                <div class="card shadow">
+                    <div class="card-body p-4">
+                        <h1 class="h3 mb-4 fw-bold">Profile</h1>
+
+                            <form [formGroup]="formPerfil" *ngIf="formPerfil" (ngSubmit)="onGuardar()">
+                            <div class="mb-3">
+                                <label for="nombreInput" class="form-label">Nombre</label>
+                                <input type="text" id="nombreInput" class="form-control"
+                                       [class.is-invalid]="esInvalido('nombre')"
+                                       [class.is-valid]="esValido('nombre')"
+                                       formControlName="nombre">
+                                <div class="invalid-feedback">El nombre es obligatorio.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="correoInput" class="form-label">Correo</label>
+                                <input type="email" id="correoInput" class="form-control"
+                                       [class.is-invalid]="esInvalido('correo')"
+                                       [class.is-valid]="esValido('correo')"
+                                       formControlName="correo">
+                                <div class="invalid-feedback">Ingresa un correo válido.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="usuarioInput" class="form-label">Usuario</label>
+                                <input type="text" id="usuarioInput" class="form-control" formControlName="usuario">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="telefonoInput" class="form-label">Teléfono</label>
+                                <input type="text" id="telefonoInput" class="form-control"
+                                       [class.is-invalid]="esInvalido('telefono')"
+                                       [class.is-valid]="esValido('telefono')"
+                                       formControlName="telefono">
+                                <div class="invalid-feedback">El teléfono es obligatorio.</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="fechaNacimientoInput" class="form-label">Fecha nacimiento</label>
+                                <input type="date" id="fechaNacimientoInput" class="form-control"
+                                       [class.is-invalid]="esInvalido('fechaNacimiento')"
+                                       [class.is-valid]="esValido('fechaNacimiento')"
+                                       formControlName="fechaNacimiento">
+                                <div class="invalid-feedback">La fecha de nacimiento es obligatoria.</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="rolInput" class="form-label">Rol</label>
+                                <input type="text" id="rolInput" class="form-control" formControlName="rol">
+                            </div>
+
+                            <div class="d-flex gap-2">
+
+                                <div class="col-1.5">
+                                     <a routerLink="/" class="btn btn-secondary w-100">Volver</a>
+                                </div>
+                                <button type="button" class="btn btn-primary" *ngIf="!editando" (click)="onEditar()">
+                                    Editar
+                                </button>
+
+
+                                <button type="submit" class="btn btn-success" *ngIf="editando">
+                                    Guardar
+                                </button>
+
+                                <button type="button" class="btn btn-outline-secondary" *ngIf="editando" (click)="onCancelar()">
+                                    Cancelar
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- <footer class="bg-dark text-white text-center py-3 mt-auto">
+        <div class="container">
+            <p class="mb-0">© 2026 CuidadosSenior</p>
+        </div>
+    </footer > -->
+
+</div>

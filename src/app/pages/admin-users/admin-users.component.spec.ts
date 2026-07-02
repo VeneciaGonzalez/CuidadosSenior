@@ -1,4 +1,5 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing'; // ← ¡Faltaba esta importación esencial!
+import { FormsModule } from '@angular/forms';
 
 import { AdminUsersComponent } from './admin-users.component';
 
@@ -8,10 +9,10 @@ describe('AdminUsersComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [AdminUsersComponent]
-    })
-    .compileComponents();
-    
+      declarations: [AdminUsersComponent],
+      imports: [FormsModule]
+    }).compileComponents();
+
     fixture = TestBed.createComponent(AdminUsersComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

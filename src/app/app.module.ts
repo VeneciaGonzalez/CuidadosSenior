@@ -16,6 +16,11 @@ import { AdminProductsComponent } from './pages/admin-products/admin-products.co
 import { ProductDetailComponent } from './pages/product-detail/product-detail.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
+import { NavbarComponent } from './components/navbar/navbar.component';
+import { RouterModule } from '@angular/router';
+import { ReservaItemComponent } from './components/reserva-item/reserva-item.component';  
+
+
 
 @NgModule({
   declarations: [
@@ -30,13 +35,16 @@ import { FormsModule } from '@angular/forms';
     OrdersComponent,
     AdminUsersComponent,
     AdminProductsComponent,
-    ProductDetailComponent
+    ProductDetailComponent,
+    NavbarComponent,
+    ReservaItemComponent 
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    RouterModule 
   ],
   providers: [],
   bootstrap: [AppComponent]

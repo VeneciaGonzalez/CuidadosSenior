@@ -1,1 +1,110 @@
-<p>admin-users works!</p>
+<div class="d-flex flex-column min-vh-100">
+
+    <main class="container py-5 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-11">
+
+                <h1 class="h3 mb-4 fw-bold">Panel de Administración</h1>
+
+                <!-- Resumen -->
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-md-3">
+                        <div class="card shadow-sm text-center">
+                            <div class="card-body">
+                                <div class="fs-3 fw-bold text-primary">{{ usuarios.length }}</div>
+                                <div class="text-muted">Usuarios registrados</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="card shadow-sm text-center">
+                            <div class="card-body">
+                                <div class="fs-3 fw-bold text-primary">{{ reservas.length }}</div>
+                                <div class="text-muted">Reservas totales</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla Usuarios -->
+                <div class="card shadow mb-4">
+                    <div class="card-body p-4">
+                        <h2 class="h5 mb-3 fw-bold">Usuarios</h2>
+
+                        <!-- Buscador con ngModel (Two-way Binding) -->
+                        <div class="mb-3">
+                            <input
+                                type="text"
+                                class="form-control"
+                                placeholder="Buscar usuario por nombre..."
+                                [(ngModel)]="filtroUsuario">
+                        </div>
+
+                        <div class="table-responsive" *ngIf="usuariosFiltrados.length > 0">
+                            <table class="table table-striped align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Nombre</th>
+                                        <th>Correo</th>
+                                        <th>Rol</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let u of usuariosFiltrados">
+                                        <td>{{ u.nombre }}</td>
+                                        <td>{{ u.correo }}</td>
+                                        <td>
+                                            <span class="badge" [class.bg-primary]="u.rol === 'admin'" [class.bg-secondary]="u.rol !== 'admin'">
+                                                {{ u.rol }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="alert alert-secondary text-center mb-0" *ngIf="usuariosFiltrados.length === 0">
+                            No se encontraron usuarios.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla Reservas -->
+                <div class="card shadow">
+                    <div class="card-body p-4">
+                        <h2 class="h5 mb-3 fw-bold">Reservas</h2>
+
+                        <div class="table-responsive" *ngIf="reservas.length > 0">
+                            <table class="table table-striped align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Paciente</th>
+                                        <th>Usuario</th>
+                                        <th>Servicio</th>
+                                        <th>Fecha</th>
+                                        <th>Horario</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let r of reservas">
+                                        <td>{{ r.nombrePaciente }}</td>
+                                        <td>{{ r.correoUsuario || '—' }}</td>
+                                        <td>{{ nombreServicio(r.servicio) }}</td>
+                                        <td>{{ r.fechaReserva }}</td>
+                                        <td>{{ nombreBloque(r.bloqueHorario) }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="alert alert-secondary text-center mb-0" *ngIf="reservas.length === 0">
+                            No hay reservas registradas.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+</div>

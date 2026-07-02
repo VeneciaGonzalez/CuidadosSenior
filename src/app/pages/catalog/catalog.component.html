@@ -24,8 +24,21 @@
                         <div class="row">
                             <div class="col-12 col-md-6 mb-3">
                                 <label for="fechaReserva" class="form-label">Fecha requerida</label>
-                                <input type="date" class="form-control" id="fechaReserva" formControlName="fechaReserva"
-                                       [ngClass]="{'is-invalid': esInvalido('fechaReserva'), 'is-valid': esValido('fechaReserva')}">
+                                <!-- <input type="date" class="form-control" id="fechaReserva" formControlName="fechaReserva"
+                                       [ngClass]="{'is-invalid': esInvalido('fechaReserva'), 'is-valid': esValido('fechaReserva')}">-->
+                                       <input
+                                            type="date"
+                                            class="form-control"
+                                            id="fechaReserva"
+                                            formControlName="fechaReserva"
+                                            [min]="fechaMinima"
+                                            [ngClass]="{
+                                                'is-invalid': esInvalido('fechaReserva') || fechaPasada(),
+                                                'is-valid': esValido('fechaReserva') && !fechaPasada()
+                                        }">
+                                <div class="invalid-feedback" *ngIf="fechaPasada()">
+                                    Solo puedes seleccionar una fecha desde hoy en adelante.
+                                </div>
                                 <div class="invalid-feedback">La fecha requerida es obligatoria.</div>
                             </div>
                             <div class="col-12 col-md-6 mb-3">
@@ -67,13 +80,24 @@
                         </div>
 
                         <div class="row g-2 mt-4">
+                            <div class="col-4">
+                                <a routerLink="/" class="btn btn-secondary w-100">Volver</a>
+                            </div>
+                            <div class="col-4">
+                                <button type="reset" class="btn btn-outline-secondary w-100">Limpiar</button>
+                            </div>
+                            <div class="col-4">
+                                <button type="submit" class="btn btn-success w-100">Confirmar Reserva</button>
+                            </div>
+                        </div>
+                        <!-- <div class="row g-2 mt-4">
                             <div class="col-6">
                                 <a routerLink="/" class="btn btn-secondary w-100">Cancelar</a>
                             </div>
                             <div class="col-6">
                                 <button type="submit" class="btn btn-primary w-100">Confirmar Reserva</button>
                             </div>
-                        </div>
+                        </div> -->
 
                     </form>
                 </div>
